@@ -21,7 +21,7 @@
         <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
         <button class="nav-item" data-view="modules"><span class="nav-icon">▤</span> Materi kuliah <span class="nav-count">13</span></button>
         <button class="nav-item" data-view="formulas"><span class="nav-icon">ƒx</span> Pusat rumus</button>
-        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Bank soal <span class="nav-count">104</span></button>
+        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Bank soal <span class="nav-count">156</span></button>
         <button class="nav-item" data-view="combined"><span class="nav-icon">⤢</span> Soal gabungan <span class="nav-tag">UAS</span></button>
         <button class="nav-item" data-view="progress"><span class="nav-icon">◴</span> Progres belajar</button>
       </nav>
@@ -30,7 +30,7 @@
         <div class="target-card">
           <div class="target-row"><span>Penguasaan modul</span><strong id="sideProgress">0%</strong></div>
           <div class="mini-track"><span id="sideProgressBar"></span></div>
-          <small id="sideProgressText">Mulai dari modul pertama.</small>
+          <small id="sideProgressText">Mulai dari Pendahuluan dan Konsep Dasar.</small>
         </div>
         <button class="nav-item compact" id="contrastToggle"><span class="nav-icon">◐</span> Ganti tema kontras</button>
         <div class="sidebar-foot">SIL2206 · Teknik Sipil dan Lingkungan</div>
@@ -73,8 +73,8 @@
         </div>
 
         <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Materi tersedia</small><strong>13 <i>modul</i></strong></div><span class="stat-note">SIL2206</span></article>
-          <article class="stat-card"><span class="stat-icon yellow">◎</span><div><small>Bank latihan</small><strong>104 <i>soal</i></strong></div><span class="stat-note">8 per modul + 6 model UTS</span></article>
+          <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Materi tersedia</small><strong>13 <i>modul</i></strong></div><span class="stat-note">SIL2206 + pendalaman</span></article>
+          <article class="stat-card"><span class="stat-icon yellow">◎</span><div><small>Bank latihan</small><strong>156 <i>soal</i></strong></div><span class="stat-note">12 per modul · 6 UTS + 8 kasus</span></article>
           <article class="stat-card"><span class="stat-icon purple">ƒx</span><div><small>Pusat rumus</small><strong id="formulaCount">— <i>rumus</i></strong></div><span class="stat-note">Dengan satuan</span></article>
           <article class="stat-card"><span class="stat-icon green">◴</span><div><small>Progres belajarmu</small><strong id="dashProgress">0<i>%</i></strong></div><span class="stat-note">Tersimpan di perangkat</span></article>
         </div>
@@ -88,7 +88,7 @@
         <div class="bottom-grid">
           <article class="panel continue-panel">
             <div class="panel-top"><div><div class="eyebrow">CONTINUE LEARNING</div><h3>Lanjutkan perjalananmu</h3></div><span class="panel-symbol">↗</span></div>
-            <p id="continueText">Mulai dari Modul 1: Sifat Fluida. Bangun fondasi sebelum masuk ke perhitungan yang lebih kompleks.</p>
+            <p id="continueText">Mulai dari Modul 1: Pendahuluan dan Konsep Dasar. Bangun fondasi sebelum masuk ke perhitungan yang lebih kompleks.</p>
             <button class="btn btn-primary btn-small" data-open-module="1">Buka modul pertama</button>
           </article>
           <article class="panel tip-panel">
@@ -128,11 +128,11 @@
         <div class="quiz-controls panel">
           <label>Modul<select id="quizModule"></select></label>
           <label>Tingkat kesulitan<select id="quizDifficulty"><option value="all">Semua tingkat</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sulit">Sulit</option></select></label>
-          <label>Jumlah soal<select id="quizLength"><option>10</option><option>20</option><option>50</option><option>100</option><option>104</option></select></label>
+          <label>Jumlah soal<select id="quizLength"><option>10</option><option>20</option><option>50</option><option>100</option><option>156</option></select></label>
           <button class="btn btn-primary" id="startQuiz">Mulai latihan <span>→</span></button>
         </div>
         <div id="quizIntro" class="quiz-intro panel">
-          <div class="quiz-intro-icon">?</div><div><h3>Siap menguji pemahaman?</h3><p>Pilih semua modul untuk mengerjakan hingga 104 soal unik, atau pilih satu modul untuk fokus pada delapan soal inti. Setiap jawaban disertai pembahasan.</p></div>
+          <div class="quiz-intro-icon">?</div><div><h3>Siap menguji pemahaman?</h3><p>Pilih semua modul untuk mengerjakan hingga 156 soal unik, atau pilih satu modul untuk fokus pada 12 soal inti. Tersedia benar-salah, pilihan ganda kompleks, dan hitungan numerik. Setiap jawaban disertai pembahasan.</p></div>
         </div>
         <div id="quizStage"></div>
       </section>
@@ -147,7 +147,7 @@
         <div class="page-heading"><div class="eyebrow">YOUR PERFORMANCE</div><h1>Progres belajar</h1><p>Pantau modul yang sudah ditandai selesai dan hasil latihanmu.</p></div>
         <div class="progress-overview panel">
           <div class="progress-ring" id="progressRing"><div><strong id="progressBig">0%</strong><small>MODUL SELESAI</small></div></div>
-          <div class="progress-copy"><div class="eyebrow">KEEP MOVING</div><h2>Belajar sedikit demi sedikit, tapi konsisten.</h2><p id="progressSummary">Belum ada modul yang ditandai selesai. Mulai dari fondasi Sifat Fluida.</p><div class="wide-track"><span id="progressWideBar"></span></div></div>
+          <div class="progress-copy"><div class="eyebrow">KEEP MOVING</div><h2>Belajar sedikit demi sedikit, tapi konsisten.</h2><p id="progressSummary">Belum ada modul yang ditandai selesai. Mulai dari Pendahuluan dan Konsep Dasar.</p><div class="wide-track"><span id="progressWideBar"></span></div></div>
         </div>
         <div class="section-heading"><div><div class="eyebrow">MODULE CHECKLIST</div><h2>Checklist modul</h2></div></div>
         <div id="progressModules" class="progress-module-list"></div>

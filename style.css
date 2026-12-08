@@ -336,3 +336,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .exam-case .solution{margin-top:1rem;}
 .detail-tab{white-space:nowrap;}
 @media(max-width:700px){.detail-tabs{overflow-x:auto;flex-wrap:nowrap}.detail-tab{flex:0 0 auto}}
+
+
+/* V5: expanded source references, concept checks, and multi-select quiz controls */
+.source-card{border-color:rgba(67,210,220,.35);background:linear-gradient(145deg,rgba(34,185,199,.06),var(--panel))}
+.source-card h3{overflow-wrap:anywhere}
+.concept-check-list{display:grid;gap:8px;margin-top:12px}
+.concept-check{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:12px 14px}
+.concept-check summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--text);line-height:1.6}
+.concept-check summary::marker{color:var(--cyan)}
+.concept-answer{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:12px;line-height:1.75}
+.concept-answer p{margin:5px 0}
+.answer-option input[type="checkbox"]{accent-color:var(--cyan);width:15px;height:15px;flex:0 0 15px;margin-top:2px}
+.question-label{line-height:1.7}
+.source-card .muted{font-size:11px}
+.theme-light .source-card{background:linear-gradient(145deg,#e8f9fa,#fff)}
+.theme-light .concept-check{background:#f4f9fc}
+
+.source-figure{margin:16px 0 22px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.source-figure img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff;border-radius:8px}
+.source-figure figcaption{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
+.theme-light .source-figure{background:#fff}
