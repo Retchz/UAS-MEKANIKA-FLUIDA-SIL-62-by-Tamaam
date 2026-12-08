@@ -1,49 +1,43 @@
-# FLUIDLAB - Mekanika Fluida
+# FLUIDLAB | Mekanika Fluida SIL2206
 
-Website belajar interaktif untuk persiapan UAS Mekanika Fluida (SIL2206), dirancang sebagai static site yang dapat dipublikasikan melalui GitHub Pages.
+Versi pembaruan pembelajaran untuk GitHub Pages. Situs tetap berupa static site (HTML, CSS, JavaScript), tidak memerlukan server atau package tambahan.
 
-## Fitur
-- 13 modul mengikuti urutan materi kuliah.
-- Ringkasan materi, rumus, contoh soal, dan pokok bahasan.
-- Bank latihan 50 butir per modul (15 mudah, 20 sedang, 15 sulit).
-- Kuis interaktif dengan umpan balik dan penjelasan jawaban.
-- Lima studi kasus soal gabungan antarmodul.
-- Pusat rumus dengan pencarian dan filter modul.
-- Checklist progres dan riwayat kuis tersimpan di `localStorage`.
-- Tampilan responsif untuk laptop dan ponsel.
-- Tema gelap kontras tinggi dan tema terang.
+## Pembaruan V3
 
-## Cara menjalankan lokal
+- Mempertahankan 13 modul dan navigasi versi sebelumnya.
+- Menambahkan panduan belajar lebih mendalam pada setiap modul: alasan materi penting, intuisi fisik, urutan pemecahan soal, asumsi/batas penggunaan, dan kesalahan yang sering terjadi.
+- Bank latihan menyajikan 50 butir per modul dengan komposisi 15 mudah, 20 sedang, dan 15 sulit.
+- Soal tidak lagi dibuat dengan menyalin pertanyaan yang sama lalu mengganti awalan kalimat. Setiap konsep diuji melalui lima bentuk asesmen: konsep inti, pemilihan prinsip, penerapan, diagnosis kesalahan, dan batas asumsi.
+- Menampilkan tingkat kesulitan dan tipe asesmen pada setiap soal.
+- Mempertahankan soal gabungan, pusat rumus, tema kontras, responsivitas, serta progres lokal.
+
+## Cara menjalankan
+
 1. Ekstrak ZIP.
-2. Buka `index.html` di browser.
-3. Tidak perlu instalasi package atau backend.
+2. Buka `index.html` di browser modern.
+3. Tidak perlu instalasi dependency maupun backend.
 
-## Cara menerbitkan ke GitHub Pages
-1. Buat repository baru di GitHub, misalnya `fluidlab-mekanika-fluida`.
-2. Unggah seluruh isi folder ini ke root repository. Pastikan `index.html` berada di root.
-3. Buka **Settings → Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Tunggu proses deployment. GitHub akan menampilkan alamat website di bagian Pages.
+## Cara memperbarui GitHub Pages
 
-## Struktur file
-```text
-fluidlab-github/
-├── index.html
-├── README.md
-└── assets/
-    ├── app.js
-    ├── style.css
-    └── favicon.svg
-```
+1. Buka repository GitHub Pages yang sudah digunakan.
+2. Ganti file `index.html`, `style.css`, `app.js`, `favicon.svg`, `README.md`, dan `.nojekyll` dengan versi dalam paket ini.
+3. Pastikan `index.html`, `app.js`, `style.css`, dan `.nojekyll` berada di root repository, bukan di dalam subfolder.
+4. Commit perubahan ke branch `main`.
+5. Tunggu GitHub Pages selesai melakukan deployment, lalu refresh situs dengan hard reload (`Ctrl+Shift+R`).
 
-## Catatan akademik
-- Urutan 13 modul dan pokok bahasan disusun berdasarkan materi gabungan kuliah yang diberikan.
-- Ringkasan Modul 1 dibuat lebih terperinci sebagai titik awal belajar. Modul lain berisi peta konsep dan ringkasan inti untuk memandu belajar.
-- Rumus mengikuti bentuk umum mekanika fluida. Periksa kembali asumsi, notasi, koefisien koreksi, dan konvensi yang digunakan dosen pada slide dan buku rujukan.
-- Bank soal interaktif pada versi awal menguji konsep inti berulang dalam variasi tingkat kesulitan. Gunakan sebagai latihan diagnostik, bukan sebagai prediksi pasti soal UAS.
-- Progres tersimpan pada browser/perangkat yang digunakan, bukan tersinkron otomatis antarperangkat.
+## Sumber dan batasan akademik
 
-## Referensi utama
-Çengel, Y. A. & Cimbala, J. M. (2020). *Fluid Mechanics: Fundamentals and Applications*, 4th edition. McGraw-Hill.
-Materi kuliah SIL2206 Mekanika Fluida yang diberikan pengguna.
+Struktur 13 modul dan materi inti dipertahankan dari versi FLUIDLAB sebelumnya yang disusun berdasarkan urutan bahan kuliah SIL2206 dan buku rujukan yang dicantumkan di versi sebelumnya. File kuliah yang dapat diperiksa kembali untuk pembaruan ini meliputi:
+
+- MFH - 2: *Sifat Fluida*, SIL2206, 21 Agustus 2023; slide menyebut Çengel & Cimbala (2020), Bab 2 sebagai rujukan.
+- MFH - 3: *Tekanan dan Statika Fluida*, SIL2206, 28 Agustus 2023; slide menyebut Çengel & Cimbala (2020), Bab 3 sebagai rujukan.
+- MFH - 4: *Kinematika Fluida*, SIL2206, 4 September 2023; slide menyebut Çengel & Cimbala (2020), Bab 4 sebagai rujukan.
+- Mekflud 12_2026: *Aproksimasi Navier–Stokes*, dengan fokus analisis skala dan bilangan Re, Fr, Eu, serta St.
+
+Panduan belajar V3 adalah penjelasan pedagogis untuk membantu memahami materi, bukan pengganti slide dosen. Jika notasi, batas rezim, koefisien, atau asumsi pada soal berbeda, ikuti konvensi yang diberikan dosen. Soal latihan merupakan latihan mandiri, bukan prediksi pasti UAS.
+
+## Fitur dan penyimpanan
+
+- Progres dan riwayat kuis disimpan pada `localStorage` browser/perangkat.
+- Progres tidak tersinkron otomatis antarperangkat.
+- Tidak ada akun pengguna, database, atau pengiriman data ke server.

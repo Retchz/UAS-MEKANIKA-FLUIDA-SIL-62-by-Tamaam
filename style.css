@@ -323,3 +323,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .content-card p, .content-card li { font-size: 15px; }
   .module-card { min-height: 0; }
 }
+
+/* FLUIDLAB V3 learning guide: stronger hierarchy and readable long-form teaching notes */
+.study-guide{margin-top:18px;border:1px solid rgba(36,211,207,.34);background:linear-gradient(145deg,rgba(20,184,166,.075),rgba(11,24,39,.72));}
+.study-guide h3{font-size:1.25rem;margin:.35rem 0 1rem;color:var(--text);}
+.study-guide h4{font-size:.96rem;margin:1.15rem 0 .35rem;color:var(--cyan);}
+.study-guide p,.study-guide li{font-size:.96rem;line-height:1.78;color:var(--muted);}
+.study-guide ol{padding-left:1.35rem;margin:.35rem 0 .7rem;}
+.study-guide li{padding-left:.25rem;margin:.3rem 0;}
+.theme-light .study-guide{background:linear-gradient(145deg,rgba(13,148,136,.07),#fff);border-color:rgba(13,148,136,.28);}
+.theme-light .study-guide p,.theme-light .study-guide li{color:#34465a;}
+@media(max-width:700px){.study-guide{padding:1rem!important}.study-guide p,.study-guide li{font-size:.92rem;line-height:1.7}}
