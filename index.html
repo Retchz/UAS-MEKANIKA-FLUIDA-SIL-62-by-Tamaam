@@ -21,7 +21,7 @@
         <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
         <button class="nav-item" data-view="modules"><span class="nav-icon">▤</span> Materi kuliah <span class="nav-count">13</span></button>
         <button class="nav-item" data-view="formulas"><span class="nav-icon">ƒx</span> Pusat rumus</button>
-        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Bank soal <span class="nav-count">650</span></button>
+        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Bank soal <span class="nav-count">104</span></button>
         <button class="nav-item" data-view="combined"><span class="nav-icon">⤢</span> Soal gabungan <span class="nav-tag">UAS</span></button>
         <button class="nav-item" data-view="progress"><span class="nav-icon">◴</span> Progres belajar</button>
       </nav>
@@ -74,7 +74,7 @@
 
         <div class="stats-grid">
           <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Materi tersedia</small><strong>13 <i>modul</i></strong></div><span class="stat-note">SIL2206</span></article>
-          <article class="stat-card"><span class="stat-icon yellow">◎</span><div><small>Bank latihan</small><strong>650 <i>soal</i></strong></div><span class="stat-note">50 per modul</span></article>
+          <article class="stat-card"><span class="stat-icon yellow">◎</span><div><small>Bank latihan</small><strong>104 <i>soal</i></strong></div><span class="stat-note">8 per modul + 6 model UTS</span></article>
           <article class="stat-card"><span class="stat-icon purple">ƒx</span><div><small>Pusat rumus</small><strong id="formulaCount">— <i>rumus</i></strong></div><span class="stat-note">Dengan satuan</span></article>
           <article class="stat-card"><span class="stat-icon green">◴</span><div><small>Progres belajarmu</small><strong id="dashProgress">0<i>%</i></strong></div><span class="stat-note">Tersimpan di perangkat</span></article>
         </div>
@@ -124,15 +124,15 @@
       </section>
 
       <section class="view" id="view-quiz">
-        <div class="page-heading"><div class="eyebrow">PRACTICE ARENA</div><h1>Bank soal</h1><p>Latihan bertingkat untuk membangun pemahaman dan ketahanan mengerjakan soal.</p></div>
+        <div class="page-heading"><div class="eyebrow">PRACTICE ARENA</div><h1>Bank soal</h1><p>Bank soal terkurasi. Tiap butir menguji target konsep atau hitungan yang berbeda, dengan tingkat kesulitan mudah sampai sulit.</p></div>
         <div class="quiz-controls panel">
           <label>Modul<select id="quizModule"></select></label>
           <label>Tingkat kesulitan<select id="quizDifficulty"><option value="all">Semua tingkat</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sulit">Sulit</option></select></label>
-          <label>Jumlah soal<select id="quizLength"><option>10</option><option>20</option><option>50</option></select></label>
+          <label>Jumlah soal<select id="quizLength"><option>10</option><option>20</option><option>50</option><option>100</option><option>104</option></select></label>
           <button class="btn btn-primary" id="startQuiz">Mulai latihan <span>→</span></button>
         </div>
         <div id="quizIntro" class="quiz-intro panel">
-          <div class="quiz-intro-icon">?</div><div><h3>Siap menguji pemahaman?</h3><p>Pilih modul, tingkat kesulitan, dan jumlah soal. Setiap jawaban akan disertai penjelasan.</p></div>
+          <div class="quiz-intro-icon">?</div><div><h3>Siap menguji pemahaman?</h3><p>Pilih semua modul untuk mengerjakan hingga 104 soal unik, atau pilih satu modul untuk fokus pada delapan soal inti. Setiap jawaban disertai pembahasan.</p></div>
         </div>
         <div id="quizStage"></div>
       </section>
@@ -160,6 +160,7 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="study-guide.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

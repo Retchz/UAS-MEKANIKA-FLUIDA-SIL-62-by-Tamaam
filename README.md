@@ -1,43 +1,54 @@
-# FLUIDLAB | Mekanika Fluida SIL2206
+# FLUIDLAB — Mekanika Fluida SIL2206
 
-Versi pembaruan pembelajaran untuk GitHub Pages. Situs tetap berupa static site (HTML, CSS, JavaScript), tidak memerlukan server atau package tambahan.
+Website belajar interaktif untuk persiapan kuis, UTS, dan UAS Mekanika Fluida. Revisi ini mengubah pendekatan belajar dari ringkasan singkat dan soal berulang menjadi pembelajaran berbasis konsep, hafalan logis, persamaan, dan latihan terkurasi.
 
-## Pembaruan V3
-
-- Mempertahankan 13 modul dan navigasi versi sebelumnya.
-- Menambahkan panduan belajar lebih mendalam pada setiap modul: alasan materi penting, intuisi fisik, urutan pemecahan soal, asumsi/batas penggunaan, dan kesalahan yang sering terjadi.
-- Bank latihan menyajikan 50 butir per modul dengan komposisi 15 mudah, 20 sedang, dan 15 sulit.
-- Soal tidak lagi dibuat dengan menyalin pertanyaan yang sama lalu mengganti awalan kalimat. Setiap konsep diuji melalui lima bentuk asesmen: konsep inti, pemilihan prinsip, penerapan, diagnosis kesalahan, dan batas asumsi.
-- Menampilkan tingkat kesulitan dan tipe asesmen pada setiap soal.
-- Mempertahankan soal gabungan, pusat rumus, tema kontras, responsivitas, serta progres lokal.
+## Isi revisi
+- 13 modul mengikuti peta materi SIL2206.
+- Penjelasan konsep dengan analogi sederhana dan bahasa pemula.
+- Bagian "Jika ... maka ..." untuk membantu mengenali pola soal.
+- Pusat rumus: persamaan, arti simbol, satuan, dan kondisi pemakaian.
+- Catatan jebakan konsep dan kesalahan hitung.
+- 104 soal pilihan ganda terkurasi (8 per modul), bukan 50 soal yang dibentuk dari pengulangan seed.
+- 6 studi kasus yang mengikuti pola screenshot UTS: head loss dan daya pompa, heat exchanger dan Mach, manometer majemuk, manometer miring, rotasi-vortisitas, dan Pitot-statis.
+- Pembahasan langkah demi langkah dan pengecekan satuan.
+- Progres belajar tersimpan di browser melalui localStorage.
+- Static site; tidak membutuhkan backend atau instalasi package.
 
 ## Cara menjalankan
-
 1. Ekstrak ZIP.
-2. Buka `index.html` di browser modern.
-3. Tidak perlu instalasi dependency maupun backend.
+2. Buka `index.html` di browser.
+3. Untuk GitHub Pages, unggah seluruh isi folder ke root branch `main`.
+4. Buka Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
-## Cara memperbarui GitHub Pages
+## Struktur
+```text
+FLUIDLAB/
+├── index.html
+├── app.js
+├── study-guide.js
+├── style.css
+├── favicon.svg
+├── .nojekyll
+└── README.md
+```
 
-1. Buka repository GitHub Pages yang sudah digunakan.
-2. Ganti file `index.html`, `style.css`, `app.js`, `favicon.svg`, `README.md`, dan `.nojekyll` dengan versi dalam paket ini.
-3. Pastikan `index.html`, `app.js`, `style.css`, dan `.nojekyll` berada di root repository, bukan di dalam subfolder.
-4. Commit perubahan ke branch `main`.
-5. Tunggu GitHub Pages selesai melakukan deployment, lalu refresh situs dengan hard reload (`Ctrl+Shift+R`).
+## Dasar materi dan batas cakupan sumber
+- `MFH - 2.pdf`: Sifat Fluida.
+- `MFH - 3.pdf`: Tekanan dan Statika Fluida.
+- `MFH - 4.pdf`: Kinematika Fluida.
+- `Cheatsheet_UAS_Mekanika_Fluida_A4.pdf`: ringkasan materi 1–13 dan peta rumus UAS.
+- `Mekflud 12_2026.pdf`: pendalaman Aproksimasi Navier–Stokes (Bab 10).
+- Enam screenshot UTS digunakan untuk mengenali pola asesmen dan menyusun studi kasus latihan.
 
-## Sumber dan batasan akademik
+**Batas sumber:** slide kuliah lengkap untuk seluruh pertemuan 1–14 tidak tersedia dalam kumpulan file yang diperiksa pada revisi ini. Karena itu, modul 1–13 disusun dari file kuliah yang tersedia, cheatsheet, dan peta modul pada website sebelumnya. Bagian yang membutuhkan geometri rinci dari gambar manometer UTS tidak diberi angka akhir spekulatif; pembahasannya menekankan penelusuran tekanan dan proyeksi tinggi vertikal. Jika slide pertemuan lainnya diberikan, konten dapat diselaraskan lagi secara rinci dengan notasi dan penekanan dosen.
 
-Struktur 13 modul dan materi inti dipertahankan dari versi FLUIDLAB sebelumnya yang disusun berdasarkan urutan bahan kuliah SIL2206 dan buku rujukan yang dicantumkan di versi sebelumnya. File kuliah yang dapat diperiksa kembali untuk pembaruan ini meliputi:
+## Catatan akademik
+- Persamaan harus dipakai sesuai asumsi dan definisi pada soal. Periksa satuan, tekanan gauge/absolut, diameter dalam pipa, datum elevasi, serta arah vektor.
+- Angka Mach, Reynolds, Froude, Euler, dan Strouhal tidak memiliki satuan.
+- Pada pipa, bedakan faktor gesek Darcy dan Fanning.
+- Pada saluran terbuka, keliling basah tidak memasukkan permukaan bebas; kedalaman hidraulik D=A/T berbeda dari jari-jari hidraulik R=A/P.
+- Soal latihan adalah bahan penguasaan konsep, bukan prediksi pasti soal ujian.
 
-- MFH - 2: *Sifat Fluida*, SIL2206, 21 Agustus 2023; slide menyebut Çengel & Cimbala (2020), Bab 2 sebagai rujukan.
-- MFH - 3: *Tekanan dan Statika Fluida*, SIL2206, 28 Agustus 2023; slide menyebut Çengel & Cimbala (2020), Bab 3 sebagai rujukan.
-- MFH - 4: *Kinematika Fluida*, SIL2206, 4 September 2023; slide menyebut Çengel & Cimbala (2020), Bab 4 sebagai rujukan.
-- Mekflud 12_2026: *Aproksimasi Navier–Stokes*, dengan fokus analisis skala dan bilangan Re, Fr, Eu, serta St.
-
-Panduan belajar V3 adalah penjelasan pedagogis untuk membantu memahami materi, bukan pengganti slide dosen. Jika notasi, batas rezim, koefisien, atau asumsi pada soal berbeda, ikuti konvensi yang diberikan dosen. Soal latihan merupakan latihan mandiri, bukan prediksi pasti UAS.
-
-## Fitur dan penyimpanan
-
-- Progres dan riwayat kuis disimpan pada `localStorage` browser/perangkat.
-- Progres tidak tersinkron otomatis antarperangkat.
-- Tidak ada akun pengguna, database, atau pengiriman data ke server.
+## Referensi
+Çengel, Y. A., & Cimbala, J. M. (2020). *Fluid Mechanics: Fundamentals and Applications* (4th ed.). McGraw-Hill.
+Materi kuliah SIL2206 Mekanika Fluida dan cheatsheet UAS yang disediakan pengguna.
