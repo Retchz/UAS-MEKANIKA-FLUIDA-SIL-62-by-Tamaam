@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="FLUIDLAB - ruang belajar interaktif Mekanika Fluida untuk mahasiswa Teknik Sipil dan Lingkungan.">
+  <title>FLUIDLAB | Mekanika Fluida</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="FLUIDLAB beranda">
+        <span class="brand-mark">F</span>
+        <span><strong>FLUID<span>LAB</span></strong><small>MEKANIKA FLUIDA</small></span>
+      </a>
+      <div class="side-label">RUANG BELAJAR</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="modules"><span class="nav-icon">▤</span> Materi kuliah <span class="nav-count">13</span></button>
+        <button class="nav-item" data-view="formulas"><span class="nav-icon">ƒx</span> Pusat rumus</button>
+        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Bank soal <span class="nav-count">650</span></button>
+        <button class="nav-item" data-view="combined"><span class="nav-icon">⤢</span> Soal gabungan <span class="nav-tag">UAS</span></button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">◴</span> Progres belajar</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">TARGET BELAJAR</div>
+        <div class="target-card">
+          <div class="target-row"><span>Penguasaan modul</span><strong id="sideProgress">0%</strong></div>
+          <div class="mini-track"><span id="sideProgressBar"></span></div>
+          <small id="sideProgressText">Mulai dari modul pertama.</small>
+        </div>
+        <button class="nav-item compact" id="contrastToggle"><span class="nav-icon">◐</span> Ganti tema kontras</button>
+        <div class="sidebar-foot">SIL2206 · Teknik Sipil dan Lingkungan</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>FLUIDLAB</span><b>/</b><strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <label class="search-box">
+            <span>⌕</span><input id="globalSearch" type="search" placeholder="Cari materi, rumus, topik..." autocomplete="off">
+            <kbd> / </kbd>
+          </label>
+          <button class="icon-button" id="topTheme" title="Ganti tema" aria-label="Ganti tema">◐</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR FLUID MECHANICS STUDY SPACE</div>
+            <h1>Pahami alirannya.<br><em>Kuasai</em> konsepnya.</h1>
+            <p>Belajar Mekanika Fluida dari nol, pahami rumusnya, lalu uji kemampuanmu dengan soal bertingkat dan soal gabungan UAS.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-open-module="1">Mulai belajar <span>→</span></button>
+              <button class="btn btn-ghost" data-view="quiz">Latihan soal <span>↗</span></button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="fluid-core"><span>ρ</span><small>FLUID<br>MECHANICS</small></div>
+            <span class="float-chip chip-a">P = ρgh</span>
+            <span class="float-chip chip-b">Q = AV</span>
+            <span class="float-chip chip-c">Re</span>
+            <span class="float-chip chip-d">∇ · V = 0</span>
+          </div>
+          <div class="hero-index">01 <span>/ 13 MODULES</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon cyan">▤</span><div><small>Materi tersedia</small><strong>13 <i>modul</i></strong></div><span class="stat-note">SIL2206</span></article>
+          <article class="stat-card"><span class="stat-icon yellow">◎</span><div><small>Bank latihan</small><strong>650 <i>soal</i></strong></div><span class="stat-note">50 per modul</span></article>
+          <article class="stat-card"><span class="stat-icon purple">ƒx</span><div><small>Pusat rumus</small><strong id="formulaCount">— <i>rumus</i></strong></div><span class="stat-note">Dengan satuan</span></article>
+          <article class="stat-card"><span class="stat-icon green">◴</span><div><small>Progres belajarmu</small><strong id="dashProgress">0<i>%</i></strong></div><span class="stat-note">Tersimpan di perangkat</span></article>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">LEARNING PATH</div><h2>Jalur belajar</h2><p>Ikuti urutan materi agar konsepnya tersambung.</p></div>
+          <button class="text-button" data-view="modules">Lihat semua modul <span>→</span></button>
+        </div>
+        <div class="module-grid" id="dashboardModules"></div>
+
+        <div class="bottom-grid">
+          <article class="panel continue-panel">
+            <div class="panel-top"><div><div class="eyebrow">CONTINUE LEARNING</div><h3>Lanjutkan perjalananmu</h3></div><span class="panel-symbol">↗</span></div>
+            <p id="continueText">Mulai dari Modul 1: Sifat Fluida. Bangun fondasi sebelum masuk ke perhitungan yang lebih kompleks.</p>
+            <button class="btn btn-primary btn-small" data-open-module="1">Buka modul pertama</button>
+          </article>
+          <article class="panel tip-panel">
+            <div class="eyebrow">STUDY TIP #01</div><h3>Jangan langsung mencari rumus.</h3>
+            <p>Baca fenomenanya, gambar sistemnya, tulis data yang diketahui, lalu tentukan hukum fisika yang bekerja. Rumus datang setelah kamu paham masalahnya.</p>
+            <div class="tip-sign">THINK FIRST. CALCULATE SECOND.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-modules">
+        <div class="page-heading"><div class="eyebrow">COURSE CONTENT</div><h1>Materi kuliah</h1><p>13 modul Mekanika Fluida disusun mengikuti urutan bahan kuliah.</p></div>
+        <div class="filter-row">
+          <div class="filter-pills" id="moduleFilters">
+            <button class="filter-pill active" data-filter="all">Semua modul</button>
+            <button class="filter-pill" data-filter="basic">Fondasi</button>
+            <button class="filter-pill" data-filter="flow">Analisis aliran</button>
+            <button class="filter-pill" data-filter="advanced">Lanjutan</button>
+          </div>
+          <span class="muted small" id="moduleCount">13 modul</span>
+        </div>
+        <div class="module-grid module-grid-large" id="allModules"></div>
+      </section>
+
+      <section class="view" id="view-module-detail">
+        <div id="moduleDetail"></div>
+      </section>
+
+      <section class="view" id="view-formulas">
+        <div class="page-heading"><div class="eyebrow">FORMULA REFERENCE</div><h1>Pusat rumus</h1><p>Rumus penting, arti simbol, satuan, dan kapan digunakan.</p></div>
+        <div class="formula-toolbar"><input id="formulaSearch" type="search" placeholder="Cari nama rumus atau simbol..."><select id="formulaModule"><option value="all">Semua modul</option></select></div>
+        <div id="formulaList" class="formula-list"></div>
+      </section>
+
+      <section class="view" id="view-quiz">
+        <div class="page-heading"><div class="eyebrow">PRACTICE ARENA</div><h1>Bank soal</h1><p>Latihan bertingkat untuk membangun pemahaman dan ketahanan mengerjakan soal.</p></div>
+        <div class="quiz-controls panel">
+          <label>Modul<select id="quizModule"></select></label>
+          <label>Tingkat kesulitan<select id="quizDifficulty"><option value="all">Semua tingkat</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sulit">Sulit</option></select></label>
+          <label>Jumlah soal<select id="quizLength"><option>10</option><option>20</option><option>50</option></select></label>
+          <button class="btn btn-primary" id="startQuiz">Mulai latihan <span>→</span></button>
+        </div>
+        <div id="quizIntro" class="quiz-intro panel">
+          <div class="quiz-intro-icon">?</div><div><h3>Siap menguji pemahaman?</h3><p>Pilih modul, tingkat kesulitan, dan jumlah soal. Setiap jawaban akan disertai penjelasan.</p></div>
+        </div>
+        <div id="quizStage"></div>
+      </section>
+
+      <section class="view" id="view-combined">
+        <div class="page-heading"><div class="eyebrow">UAS SIMULATION</div><h1>Soal gabungan</h1><p>Satu kasus, beberapa konsep. Latih cara berpikir seperti saat menghadapi soal beranak UAS.</p></div>
+        <div class="combined-banner"><div><div class="eyebrow">MULTI-CHAPTER CHALLENGE</div><h2>Jangan berhenti di satu rumus.</h2><p>Soal gabungan menguji urutan berpikir: data awal → parameter perantara → persamaan utama → interpretasi hasil.</p></div><div class="combined-mark">Σ</div></div>
+        <div id="combinedList" class="combined-list"></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><div class="eyebrow">YOUR PERFORMANCE</div><h1>Progres belajar</h1><p>Pantau modul yang sudah ditandai selesai dan hasil latihanmu.</p></div>
+        <div class="progress-overview panel">
+          <div class="progress-ring" id="progressRing"><div><strong id="progressBig">0%</strong><small>MODUL SELESAI</small></div></div>
+          <div class="progress-copy"><div class="eyebrow">KEEP MOVING</div><h2>Belajar sedikit demi sedikit, tapi konsisten.</h2><p id="progressSummary">Belum ada modul yang ditandai selesai. Mulai dari fondasi Sifat Fluida.</p><div class="wide-track"><span id="progressWideBar"></span></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">MODULE CHECKLIST</div><h2>Checklist modul</h2></div></div>
+        <div id="progressModules" class="progress-module-list"></div>
+        <div class="section-heading"><div><div class="eyebrow">QUIZ RECORD</div><h2>Riwayat latihan</h2></div></div>
+        <div id="quizHistory" class="history-list"></div>
+        <button class="btn btn-danger-outline btn-small" id="resetProgress">Reset seluruh progres</button>
+      </section>
+
+      <footer class="site-footer"><span>FLUIDLAB <b>·</b> MEKANIKA FLUIDA</span><span>Built for learning, not memorizing.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
